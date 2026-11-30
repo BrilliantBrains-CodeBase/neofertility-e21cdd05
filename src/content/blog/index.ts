@@ -29,6 +29,10 @@ import {
   meta as gynecologistOrFertilityMeta,
   Body as GynecologistOrFertilityBody,
 } from "./gynecologist-or-fertility-specialist-who-to-see";
+import {
+  meta as amhOvarianReserveMeta,
+  Body as AmhOvarianReserveBody,
+} from "./amh-test-ovarian-reserve-results";
 
 /**
  * Every post, in display order.
@@ -39,10 +43,11 @@ import {
  * Each post's `slug` must stay in sync with its entry in ROUTES (blogWhenToSeek,
  * blogIvfBangalore, blogMaleInfertility, blogIuiTreatment,
  * blogSemenAnalysis, blogPcosTreatment, blogEggFreezing, blogIcsiTreatment,
- * blogGynecologistOrFertility). Nothing links through those constants any more
+ * blogGynecologistOrFertility, blogAmhOvarianReserve). Nothing links through those constants any more
  * — they stay in the frozen URL map as the record of which paths hold search rankings.
  */
 export const POSTS: BlogPost[] = [
+  { ...amhOvarianReserveMeta, Body: AmhOvarianReserveBody },
   { ...gynecologistOrFertilityMeta, Body: GynecologistOrFertilityBody },
   { ...icsiTreatmentMeta, Body: IcsiTreatmentBody },
   { ...eggFreezingMeta, Body: EggFreezingBody },

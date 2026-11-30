@@ -64,6 +64,7 @@ type NonBlogRouteKey = Exclude<
   | "blogEggFreezing"
   | "blogIcsiTreatment"
   | "blogGynecologistOrFertility"
+  | "blogAmhOvarianReserve"
   | "thankYou"
 >;
 
