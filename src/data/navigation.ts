@@ -40,6 +40,7 @@ export const ROUTES = {
   blogIcsiTreatment: "/icsi-treatment-how-it-differs-from-ivf/",
   blogGynecologistOrFertility: "/gynecologist-or-fertility-specialist-who-to-see/",
   blogAmhOvarianReserve: "/amh-test-ovarian-reserve-results/",
+  blogDonorEggIvf: "/donor-egg-ivf-who-it-suits/",
   privacy: "/privacy-policy/",
   terms: "/terms-of-use/",
   fertilitySolutions: "/fertility-solutions/",
