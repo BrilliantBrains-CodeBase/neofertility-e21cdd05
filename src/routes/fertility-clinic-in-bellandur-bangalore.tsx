@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "Is the clinic open on weekends for patients from Bellandur?",
-    a: "Yes, all seven days from 09:30 to 18:30. Many Bellandur patients prefer weekend or early appointments to avoid the Outer Ring Road at peak times.",
+    a: "Yes, all seven days from 10 AM to 7 PM. Many Bellandur patients prefer weekend or early appointments to avoid the Outer Ring Road at peak times.",
   },
   {
     q: "Can I get follicular tracking scans done if I live in Bellandur?",
@@ -83,7 +83,7 @@ function Page() {
       <PageHero
         eyebrow="Bellandur, Bangalore"
         title="Fertility Clinic and IVF Treatment for Bellandur, Bangalore"
-        intro="Neo Fertility Clinic serves patients from Bellandur at its clinic on Marathahalli Bridge Service Road, approximately 6 km away and usually 15 to 20 minutes outside peak Outer Ring Road traffic. The clinic provides IVF, IUI, ICSI, egg freezing, PCOS and PMOS care and full gynecology services, led by Dr. Payal Mahapatra, and is open all seven days from 09:30 to 18:30."
+        intro="Neo Fertility Clinic serves patients from Bellandur at its clinic on Marathahalli Bridge Service Road, approximately 6 km away and usually 15 to 20 minutes outside peak Outer Ring Road traffic. The clinic provides IVF, IUI, ICSI, egg freezing, PCOS and PMOS care and full gynecology services, led by Dr. Payal Mahapatra, and is open all seven days from 10 AM to 7 PM."
         trail={[{ name: "Home", to: ROUTES.home }, { name: "Fertility Clinic for Bellandur" }]}
       >
         <div className="flex flex-wrap gap-3">
@@ -155,7 +155,7 @@ function Page() {
                     "Outer Ring Road toward Marathahalli, then Marathahalli Bridge Service Road, before the bridge, opposite Purva Apartments",
                   ],
                   ["Nearest landmark", "Marathahalli Bridge, opposite Purva Apartments"],
-                  ["Hours", "All seven days, 09:30 to 18:30"],
+                  ["Hours", "All seven days, 10 AM to 7 PM"],
                   ["Booking", `${CLINIC.phoneDisplay}, WhatsApp or online`],
                 ]}
               />

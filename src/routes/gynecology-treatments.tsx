@@ -67,7 +67,7 @@ const WHEN_TO_BOOK = [
 const FAQS = [
   {
     q: "Is there a female gynecologist in Marathahalli open on Sundays?",
-    a: "Yes. Dr. Payal Mahapatra practises at Neo Fertility Clinic on Marathahalli Bridge Service Road, open all seven days from 09:30 to 18:30.",
+    a: "Yes. Dr. Payal Mahapatra practises at Neo Fertility Clinic on Marathahalli Bridge Service Road, open all seven days from 10 AM to 7 PM.",
   },
   {
     q: "What is the difference between PCOD, PCOS and PMOS?",

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { format } from "date-fns";
-import { markEnquiryComplete, submitToSheet } from "@/lib/leads";
+import { markEnquiryComplete, markEnquirySent, submitToSheet } from "@/lib/leads";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,7 +10,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { CalendarDays, ChevronDown, Loader2, PhoneCall } from "lucide-react";
-import { CLINIC, ENQUIRY_TIMES, ENQUIRY_TREATMENTS, track } from "@/lib/clinic";
+import {
+  CLINIC,
+  EITHER_CLINIC,
+  ENQUIRY_CLINICS,
+  ENQUIRY_TIMES,
+  ENQUIRY_TREATMENTS,
+  track,
+} from "@/lib/clinic";
 import { ROUTES } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +27,7 @@ const Calendar = lazy(() =>
   import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })),
 );
 
-export type LeadFormVariant = "inline" | "rail" | "sheet" | "hero";
+export type LeadFormVariant = "inline" | "rail" | "sheet" | "hero" | "map_form" | "popup";
 
 type Errors = Partial<Record<"name" | "mobile" | "email" | "topic" | "consent", string>>;
 
@@ -38,6 +45,9 @@ export function LeadForm({
   sourcePage,
   onLight = true,
   collapseExtras = false,
+  clinic: clinicProp,
+  onClinicChange,
+  defaultClinic = EITHER_CLINIC,
   onSubmitted,
 }: {
   variant?: LeadFormVariant;
@@ -46,6 +56,12 @@ export function LeadForm({
   /** Fold email, preferred day and message behind a disclosure. The rail sets this: it
    *  is the one place the form has to fit a viewport alongside a sticky CTA. */
   collapseExtras?: boolean;
+  /** Preferred clinic, controlled. The home branch tabs and the entry popup's clinic
+   *  cards pass it so picking a clinic there preselects it here, and vice versa. */
+  clinic?: string;
+  onClinicChange?: (clinic: string) => void;
+  /** Starting value when uncontrolled. Defaults to "Either clinic". */
+  defaultClinic?: string;
   /**
    * Fired once the enquiry is stored, just before the redirect.
    *
@@ -60,6 +76,12 @@ export function LeadForm({
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("");
+  const [ownClinic, setOwnClinic] = useState(defaultClinic);
+  const clinic = clinicProp ?? ownClinic;
+  function setClinic(next: string) {
+    if (clinicProp === undefined) setOwnClinic(next);
+    onClinicChange?.(next);
+  }
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState("");
   const [message, setMessage] = useState("");
@@ -127,6 +149,7 @@ export function LeadForm({
       mobile: normaliseMobile(mobile),
       email: email.trim() || null,
       topic: topic || "Fertility Consultation",
+      clinic: clinic || EITHER_CLINIC,
       message: message.trim() || null,
     };
     /* Same shape the home band writes ("20 Aug 2026 · 15:30"), so both forms land in
@@ -155,10 +178,12 @@ export function LeadForm({
       source_page: sourcePage,
       source_variant: variant,
       topic,
+      clinic: enquiry.clinic,
       stored_sheet: sheet,
     });
 
     markEnquiryComplete({ form: "lead", sourcePage, sourceVariant: variant, topic });
+    markEnquirySent();
     /* Before the navigation, so a dialog that outlives the route is already
        closing rather than being left open over the thank-you page. */
     onSubmitted?.();
@@ -173,6 +198,28 @@ export function LeadForm({
   /* Everything the clinic likes to have but does not need in order to call a patient
      back. Kept in every variant so the enquiry record has the same shape wherever it
      was filled in — the rail just folds them away until asked for. */
+  /* Optional, defaults to "Either clinic", so it never blocks a submit. Tells the
+     front desk which branch to book the patient into. */
+  const clinicField = (
+    <div>
+      <Label htmlFor={`lf-clinic-${variant}`} className={labelClass}>
+        Preferred Clinic
+      </Label>
+      <select
+        id={`lf-clinic-${variant}`}
+        value={clinic}
+        onChange={(e) => setClinic(e.target.value)}
+        className={cn(fieldClass, "w-full border px-3 text-[0.9375rem]")}
+      >
+        {ENQUIRY_CLINICS.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
   const extraFields = (
     <>
       <div>
@@ -335,6 +382,9 @@ export function LeadForm({
         {errors.topic && <p className="mt-1 text-xs text-pink-600">{errors.topic}</p>}
       </div>
 
+      {/* Outside the disclosure everywhere except the rail, which has a height budget */}
+      {!collapseExtras && clinicField}
+
       {/* Required first, optional behind a disclosure. A sticky rail only works if its
           submit button is on screen; at full length this card ran 1071px and the button
           sat below the fold on every laptop. */}
@@ -344,13 +394,16 @@ export function LeadForm({
             type="button"
             className="group flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-line px-3 py-2.5 text-[0.8125rem] font-medium text-pink-700 transition-colors hover:border-pink-600 hover:bg-pink-50"
           >
-            Add email, a preferred day or a message
+            Add email, clinic, a preferred day or a message
             <ChevronDown
               aria-hidden="true"
               className="size-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
             />
           </CollapsibleTrigger>
-          <CollapsibleContent className="space-y-4 pt-4">{extraFields}</CollapsibleContent>
+          <CollapsibleContent className="space-y-4 pt-4">
+            {clinicField}
+            {extraFields}
+          </CollapsibleContent>
         </Collapsible>
       ) : (
         extraFields

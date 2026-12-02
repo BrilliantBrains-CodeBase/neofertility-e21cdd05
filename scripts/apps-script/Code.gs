@@ -79,6 +79,7 @@ var FORMS = {
       { header: 'Mobile', key: '_mobile' },
       { header: 'Email', key: 'email' },
       { header: 'Treatment', key: 'topic' },
+      { header: 'Clinic', key: 'clinic' },
       { header: 'Preferred Day', key: 'preferredDay' },
       { header: 'Message', key: 'message' },
       { header: 'Consent', key: '_consent' },

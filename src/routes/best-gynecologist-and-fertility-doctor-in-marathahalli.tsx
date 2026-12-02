@@ -698,7 +698,7 @@ function AboutPage() {
             Neo Fertility Clinic occupies the first floor of Scorpio House on Marathahalli Bridge
             Service Road, opposite Purva Apartments. Facilities include consultation rooms, an
             ultrasound room, a procedure room and an equipped laboratory, and the clinic operates
-            all seven days from 09:30 to 18:30.
+            all seven days from 10 AM to 7 PM.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[0.9375rem] text-pink-700">
             <Link

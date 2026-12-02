@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "Is the clinic open on weekends for antenatal appointments?",
-    a: "Yes, all seven days from 09:30 to 18:30, which matters for scans and monitoring that need to happen on a schedule rather than around a working week.",
+    a: "Yes, all seven days from 10 AM to 7 PM, which matters for scans and monitoring that need to happen on a schedule rather than around a working week.",
   },
 ];
 

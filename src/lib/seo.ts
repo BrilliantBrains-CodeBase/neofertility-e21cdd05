@@ -233,8 +233,8 @@ export const clinicSchema = {
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "09:30",
-    closes: "18:30",
+    opens: "10:00",
+    closes: "19:00",
   },
   founder: { "@id": DOCTOR_ID },
   employee: { "@id": DOCTOR_ID },

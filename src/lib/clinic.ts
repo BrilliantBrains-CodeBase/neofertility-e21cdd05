@@ -16,7 +16,7 @@ export const CLINIC = {
   city: "Bengaluru",
   region: "Karnataka",
   postalCode: "560037",
-  hours: "Monday to Sunday, 09:30 to 18:30",
+  hours: "Monday to Sunday, 10 AM to 7 PM",
   bookingUrl: "https://calendar.app.google/ddBeQCryzrvLb4jQ9",
   mapEmbed:
     "https://www.google.com/maps?q=Scorpio+House+Marathahalli+Bridge+Service+Road+Munnekolala+Bengaluru+560037&output=embed",
@@ -109,8 +109,8 @@ export const MARATHAHALLI: ClinicLocation = {
   locality: "Marathahalli",
   postalCode: CLINIC.postalCode,
   hours: CLINIC.hours,
-  opens: "09:30",
-  closes: "18:30",
+  opens: "10:00",
+  closes: "19:00",
   mapEmbed: CLINIC.mapEmbed,
   directionsUrl: CLINIC.directionsUrl,
   businessProfile: CLINIC.google.businessProfile,
@@ -127,9 +127,9 @@ export const WHITEFIELD: ClinicLocation = {
   locality: "Whitefield",
   postalCode: "560066",
   /* From the listing's opening hours. Confirm weekends with the clinic. */
-  hours: "Monday to Sunday, 10:00 to 19:30",
+  hours: "Monday to Sunday, 10 AM to 7 PM",
   opens: "10:00",
-  closes: "19:30",
+  closes: "19:00",
   mapEmbed: `https://www.google.com/maps?q=${WHITEFIELD_QUERY}&output=embed`,
   directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${WHITEFIELD_QUERY}`,
   businessProfile: "https://www.google.com/maps?cid=9053424608422804741",
@@ -140,6 +140,17 @@ export const WHITEFIELD: ClinicLocation = {
 
 /** Main clinic first: schema treats LOCATIONS[0] as the parent organisation. */
 export const LOCATIONS: readonly ClinicLocation[] = [MARATHAHALLI, WHITEFIELD];
+
+/** The "no preference" answer to "Preferred Clinic". Also the field's default. */
+export const EITHER_CLINIC = "Either clinic";
+
+/* What the forms offer under "Preferred Clinic". Derived from LOCATIONS so a third
+   clinic appears in every form, the branch tabs and the popup without touching them.
+   The value written to the sheet is the area name, e.g. "Whitefield". */
+export const ENQUIRY_CLINICS: readonly string[] = [
+  ...LOCATIONS.map((location) => location.area),
+  EITHER_CLINIC,
+];
 
 /**
  * Whether a CLINIC field has had its `[ADD ...]` placeholder replaced.
@@ -198,7 +209,6 @@ export const ENQUIRY_TREATMENTS = [
 ] as const;
 
 export const ENQUIRY_TIMES = [
-  "09:30",
   "10:00",
   "10:30",
   "11:00",
@@ -214,6 +224,8 @@ export const ENQUIRY_TIMES = [
   "17:00",
   "17:30",
   "18:00",
+  "18:30",
+  "19:00",
 ] as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE =

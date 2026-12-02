@@ -17,6 +17,7 @@ import { MobileActionBar } from "@/components/conversion/MobileActionBar";
 import { WhatsAppFloat } from "@/components/conversion/WhatsAppFloat";
 import { SocialRail } from "@/components/conversion/SocialRail";
 import { BookNowTab } from "@/components/conversion/BookNowTab";
+import { ClinicWelcomePopup } from "@/components/conversion/ClinicWelcomePopup";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/clinic";
 import { branchClinicSchemas, clinicSchema, jsonLd } from "@/lib/seo";
 
@@ -98,6 +99,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       /* Fonts are self-hosted via Fontsource and imported in styles.css — no font CDN. */
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      /* Warm the chatbot origin while the HTML is still downloading. Two entries because the
+         <script> uses a credentialed connection while the widget's fetch() calls (config and
+         show) use an anonymous CORS one, and browsers keep those in separate pools. */
+      { rel: "preconnect", href: "https://chatbot.neofollicletransplant.com" },
+      {
+        rel: "preconnect",
+        href: "https://chatbot.neofollicletransplant.com",
+        crossOrigin: "anonymous",
+      },
     ],
     scripts: [
       /* The clinic block, on every page rather than just the home page.
@@ -140,9 +150,18 @@ if(d.readyState==='complete'){later()}else{w.addEventListener('load',later)}
         /* Clinic chatbot widget (Neo Fertility bot, clinic code "NF"). Rendered as a plain
            <script> in the prerendered HTML because the widget reads its clinic code from
            document.currentScript. Whether it shows, and where its launcher sits, is set in
-           the chatbot's own admin, not here. */
+           the chatbot's own admin, not here.
+
+           async, not defer: a deferred script can't run until the whole prerendered HTML has
+           been parsed, so the launcher (which still needs two API round-trips after the script
+           runs) only appeared once the page had finished. async runs it as soon as it arrives,
+           so the download starts with the first bytes of HTML and the widget is ready before
+           the app bundle hydrates. React 19 hoists async scripts to the top of <head>; that's
+           fine — currentScript is still set for async classic scripts, and if <body> doesn't
+           exist yet when it runs, the widget waits for DOMContentLoaded (which does not wait
+           for the app's async module bundle). */
         src: "https://chatbot.neofollicletransplant.com/v1/widget/clinic.js",
-        defer: true,
+        async: true,
         "data-clinic": "NF",
       },
     ],
@@ -199,6 +218,7 @@ function RootComponent() {
       <WhatsAppFloat sourcePage={pathname} whatsappMessage={DEFAULT_WHATSAPP_MESSAGE} />
       <SocialRail sourcePage={pathname} />
       <BookNowTab sourcePage={pathname} />
+      <ClinicWelcomePopup sourcePage={pathname} />
     </QueryClientProvider>
   );
 }

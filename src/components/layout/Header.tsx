@@ -41,7 +41,7 @@ function AnnouncementBar({ onHero }: { onHero: boolean }) {
         <span className="flex items-center gap-7">
           <span className="hidden items-center gap-2 lg:flex">
             <Clock className="size-4" aria-hidden />
-            Mon to Sun · 09:30 to 18:30
+            Mon to Sun · 10 AM to 7 PM
           </span>
           <a
             href={CLINIC.phoneHref}

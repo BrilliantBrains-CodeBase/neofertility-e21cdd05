@@ -177,3 +177,28 @@ export function consumeEnquiryReceipt(): EnquiryReceipt | null {
     return null;
   }
 }
+
+/* ── Enquiry memory for the entry popup ──────────────────────────────
+ * localStorage, not sessionStorage: the popup's job is to introduce the two
+ * clinics to someone who has not got in touch yet, so once any form on the
+ * site has gone through it stops appearing for good on this browser. Holds
+ * a flag only — never what the patient asked about.
+ * ─────────────────────────────────────────────────────────────────── */
+
+const ENQUIRY_SENT_KEY = "neo:enquiry-sent";
+
+export function markEnquirySent() {
+  try {
+    localStorage.setItem(ENQUIRY_SENT_KEY, "1");
+  } catch {
+    /* Storage blocked: the popup may show again on a later visit. Harmless. */
+  }
+}
+
+export function hasSentEnquiry(): boolean {
+  try {
+    return localStorage.getItem(ENQUIRY_SENT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
