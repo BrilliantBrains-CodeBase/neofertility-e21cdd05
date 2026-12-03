@@ -389,7 +389,7 @@ export const SITE_PAGES: SitePage[] = [
     route: ROUTES.home,
     title: "Neo Fertility - Best IVF Clinic in Marathahalli - Bangalore",
     summary:
-      "Fertility and IVF care in Marathahalli and Whitefield, Bangalore. IVF, IUI, ICSI, egg freezing and PCOS care with Dr. Payal Mahapatra. Open all seven days.",
+      "Fertility and IVF care in Marathahalli and Whitefield, Bangalore. IVF, IUI, ICSI, egg freezing and PCOS care with Dr. Payal Mahapatra. Open Monday and Wednesday to Sunday, closed Tuesdays.",
     section: "about",
     priority: 1.0,
     changeFrequency: "weekly",

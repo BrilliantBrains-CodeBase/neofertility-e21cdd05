@@ -157,7 +157,7 @@ function Page() {
           <SectionHeading
             eyebrow="Our clinics"
             title="Visit us in Marathahalli or Whitefield"
-            copy="Both clinics are open all seven days. Choose whichever is easier to reach."
+            copy="Both clinics are open Monday and Wednesday to Sunday from 10 AM to 7 PM, and are closed Tuesdays. Choose whichever is easier to reach."
           />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {LOCATIONS.map((location) => (

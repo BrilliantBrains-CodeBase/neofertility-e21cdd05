@@ -30,7 +30,7 @@ const SOURCE_PAGE = "bellandur";
 const FAQS = [
   {
     q: "Is there a fertility clinic near Bellandur?",
-    a: "Neo Fertility Clinic is approximately 6 km from Bellandur on Marathahalli Bridge Service Road, generally a 15 to 20 minute journey outside peak hours. It provides IVF, IUI, ICSI, egg freezing and PCOS care with Dr. Payal Mahapatra, and is open all seven days.",
+    a: "Neo Fertility Clinic is approximately 6 km from Bellandur on Marathahalli Bridge Service Road, generally a 15 to 20 minute journey outside peak hours. It provides IVF, IUI, ICSI, egg freezing and PCOS care with Dr. Payal Mahapatra, and is open Monday and Wednesday to Sunday from 10 AM to 7 PM (closed Tuesdays).",
   },
   {
     q: "How far is Neo Fertility Clinic from Bellandur?",
@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "Is the clinic open on weekends for patients from Bellandur?",
-    a: "Yes, all seven days from 10 AM to 7 PM. Many Bellandur patients prefer weekend or early appointments to avoid the Outer Ring Road at peak times.",
+    a: "Yes, Monday and Wednesday to Sunday from 10 AM to 7 PM; the clinic is closed Tuesdays. Many Bellandur patients prefer weekend or early appointments to avoid the Outer Ring Road at peak times.",
   },
   {
     q: "Can I get follicular tracking scans done if I live in Bellandur?",
@@ -83,7 +83,7 @@ function Page() {
       <PageHero
         eyebrow="Bellandur, Bangalore"
         title="Fertility Clinic and IVF Treatment for Bellandur, Bangalore"
-        intro="Neo Fertility Clinic serves patients from Bellandur at its clinic on Marathahalli Bridge Service Road, approximately 6 km away and usually 15 to 20 minutes outside peak Outer Ring Road traffic. The clinic provides IVF, IUI, ICSI, egg freezing, PCOS and PMOS care and full gynecology services, led by Dr. Payal Mahapatra, and is open all seven days from 10 AM to 7 PM."
+        intro="Neo Fertility Clinic serves patients from Bellandur at its clinic on Marathahalli Bridge Service Road, approximately 6 km away and usually 15 to 20 minutes outside peak Outer Ring Road traffic. The clinic provides IVF, IUI, ICSI, egg freezing, PCOS and PMOS care and full gynecology services, led by Dr. Payal Mahapatra, and is open Monday and Wednesday to Sunday from 10 AM to 7 PM (closed Tuesdays)."
         trail={[{ name: "Home", to: ROUTES.home }, { name: "Fertility Clinic for Bellandur" }]}
       >
         <div className="flex flex-wrap gap-3">
@@ -114,9 +114,9 @@ function Page() {
               patients are already used to making for work.
             </p>
             <p>
-              Neo Fertility Clinic is on the Marathahalli Bridge service road and is open all seven
-              days including Sundays, which matters when a scan falls due on a day you would rather
-              not be at the office.
+              Neo Fertility Clinic is on the Marathahalli Bridge service road and is open Monday and
+              Wednesday to Sunday from 10 AM to 7 PM, and closed Tuesdays. That matters when a scan
+              falls due on a day you would rather not be at the office.
             </p>
           </Prose>
 
@@ -155,7 +155,7 @@ function Page() {
                     "Outer Ring Road toward Marathahalli, then Marathahalli Bridge Service Road, before the bridge, opposite Purva Apartments",
                   ],
                   ["Nearest landmark", "Marathahalli Bridge, opposite Purva Apartments"],
-                  ["Hours", "All seven days, 10 AM to 7 PM"],
+                  ["Hours", "Monday and Wednesday to Sunday, 10 AM to 7 PM (closed Tuesday)"],
                   ["Booking", `${CLINIC.phoneDisplay}, WhatsApp or online`],
                 ]}
               />
@@ -181,7 +181,7 @@ function Page() {
         ]}
       />
       <ClosingCta
-        heading="A short run up the Outer Ring Road, open all seven days"
+        heading="A short run up the Outer Ring Road, open six days a week"
         copy="Book a consultation and keep your scan schedule realistic against Bellandur traffic."
         sourcePage={SOURCE_PAGE}
         whatsappMessage={DEFAULT_WHATSAPP_MESSAGE}

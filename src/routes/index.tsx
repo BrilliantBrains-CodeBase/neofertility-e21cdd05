@@ -331,7 +331,7 @@ import heroPoster from "@/assets/hero-mother-baby-poster.webp";
 const FAQS = [
   {
     q: "Where is Neo Fertility Clinic located?",
-    a: "Neo Fertility Clinic is at 1st floor, Scorpio House, Marathahalli Bridge Service Road, Munnekolala, opposite Purva Apartments, Bengaluru 560037. It is on the service road beside Marathahalli Bridge and is open all seven days from 10 AM to 7 PM.",
+    a: "Neo Fertility Clinic is at 1st floor, Scorpio House, Marathahalli Bridge Service Road, Munnekolala, opposite Purva Apartments, Bengaluru 560037. It is on the service road beside Marathahalli Bridge and is open Monday and Wednesday to Sunday from 10 AM to 7 PM (closed Tuesdays).",
   },
   {
     q: "Who is the fertility specialist at Neo Fertility Clinic?",
@@ -351,7 +351,7 @@ const FAQS = [
   },
   {
     q: "Is the clinic open on Sundays?",
-    a: "Yes. Neo Fertility Clinic is open all seven days from 10 AM to 7 PM. This matters during a treatment cycle, because follicular tracking and stimulation monitoring run on the cycle, not the calendar.",
+    a: "Yes. Neo Fertility Clinic is open Monday and Wednesday to Sunday from 10 AM to 7 PM and is closed Tuesdays. This matters during a treatment cycle, because follicular tracking and stimulation monitoring run on the cycle, not the calendar.",
   },
 ];
 
@@ -518,7 +518,7 @@ export const Route = createFileRoute("/")({
     const meta = pageMeta({
       title: "Neo Fertility - Best IVF Clinic in Marathahalli - Bangalore",
       description:
-        "Fertility and IVF care in Marathahalli and Whitefield, Bangalore. IVF, IUI, ICSI, egg freezing and PCOS care with Dr. Payal Mahapatra. Open all seven days.",
+        "Fertility and IVF care in Marathahalli and Whitefield, Bangalore. IVF, IUI, ICSI, egg freezing and PCOS care with Dr. Payal Mahapatra. Open Monday and Wednesday to Sunday, closed Tuesdays.",
       path: ROUTES.home,
     });
     return {

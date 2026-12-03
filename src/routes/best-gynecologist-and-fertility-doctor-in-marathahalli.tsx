@@ -54,7 +54,7 @@ const FAQS = [
   },
   {
     q: "Is there a female fertility doctor in Marathahalli?",
-    a: "Yes. Dr. Payal Mahapatra is a female fertility specialist and gynecologist practising at Neo Fertility Clinic on Marathahalli Bridge Service Road, open all seven days.",
+    a: "Yes. Dr. Payal Mahapatra is a female fertility specialist and gynecologist practising at Neo Fertility Clinic on Marathahalli Bridge Service Road, open Monday and Wednesday to Sunday from 10 AM to 7 PM (closed Tuesdays).",
   },
   {
     q: "Does the same doctor handle the pregnancy after IVF?",
@@ -698,7 +698,7 @@ function AboutPage() {
             Neo Fertility Clinic occupies the first floor of Scorpio House on Marathahalli Bridge
             Service Road, opposite Purva Apartments. Facilities include consultation rooms, an
             ultrasound room, a procedure room and an equipped laboratory, and the clinic operates
-            all seven days from 10 AM to 7 PM.
+            Monday and Wednesday to Sunday from 10 AM to 7 PM, and is closed Tuesdays.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[0.9375rem] text-pink-700">
             <Link

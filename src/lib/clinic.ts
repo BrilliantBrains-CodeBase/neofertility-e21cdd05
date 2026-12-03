@@ -16,7 +16,7 @@ export const CLINIC = {
   city: "Bengaluru",
   region: "Karnataka",
   postalCode: "560037",
-  hours: "Monday to Sunday, 10 AM to 7 PM",
+  hours: "Monday and Wednesday to Sunday, 10 AM to 7 PM (closed Tuesday)",
   bookingUrl: "https://calendar.app.google/ddBeQCryzrvLb4jQ9",
   mapEmbed:
     "https://www.google.com/maps?q=Scorpio+House+Marathahalli+Bridge+Service+Road+Munnekolala+Bengaluru+560037&output=embed",
@@ -127,7 +127,7 @@ export const WHITEFIELD: ClinicLocation = {
   locality: "Whitefield",
   postalCode: "560066",
   /* From the listing's opening hours. Confirm weekends with the clinic. */
-  hours: "Monday to Sunday, 10 AM to 7 PM",
+  hours: "Monday and Wednesday to Sunday, 10 AM to 7 PM (closed Tuesday)",
   opens: "10:00",
   closes: "19:00",
   mapEmbed: `https://www.google.com/maps?q=${WHITEFIELD_QUERY}&output=embed`,

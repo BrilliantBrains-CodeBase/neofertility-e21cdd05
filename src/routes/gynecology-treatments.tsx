@@ -67,7 +67,7 @@ const WHEN_TO_BOOK = [
 const FAQS = [
   {
     q: "Is there a female gynecologist in Marathahalli open on Sundays?",
-    a: "Yes. Dr. Payal Mahapatra practises at Neo Fertility Clinic on Marathahalli Bridge Service Road, open all seven days from 10 AM to 7 PM.",
+    a: "Yes. Dr. Payal Mahapatra practises at Neo Fertility Clinic on Marathahalli Bridge Service Road, open Monday and Wednesday to Sunday from 10 AM to 7 PM. The clinic is closed Tuesdays.",
   },
   {
     q: "What is the difference between PCOD, PCOS and PMOS?",
@@ -124,7 +124,7 @@ function GynecologyTreatmentsPage() {
       <PageHero
         eyebrow="Gynecology Treatments"
         title="Gynecology and Women's Health in Marathahalli, Bangalore"
-        intro="Neo Fertility Clinic provides gynecology care in Marathahalli, Bengaluru, covering menstrual and hormonal disorders, PCOS and PMOS, pelvic and vaginal infections, sexually transmitted infections, breast health assessment, contraception, medical termination of pregnancy, hysteroscopy, laparoscopic surgery and menopause care. Consultations are with Dr. Payal Mahapatra, a female gynecologist, all seven days."
+        intro="Neo Fertility Clinic provides gynecology care in Marathahalli, Bengaluru, covering menstrual and hormonal disorders, PCOS and PMOS, pelvic and vaginal infections, sexually transmitted infections, breast health assessment, contraception, medical termination of pregnancy, hysteroscopy, laparoscopic surgery and menopause care. Consultations are with Dr. Payal Mahapatra, a female gynecologist, Monday and Wednesday to Sunday. The clinic is closed Tuesdays."
         trail={[{ name: "Home", to: ROUTES.home }, { name: "Gynecology Treatments" }]}
       />
 

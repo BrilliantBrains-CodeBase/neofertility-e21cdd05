@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What are the Whitefield clinic's timings?",
-    a: `${WHITEFIELD.hours}. Being open every day matters during a stimulated cycle, when scans are needed every two to three days regardless of the day of the week.`,
+    a: `${WHITEFIELD.hours}. Being open six days a week matters during a stimulated cycle, when scans are needed every two to three days regardless of the day of the week.`,
   },
   {
     q: "How do I book an appointment at the Whitefield clinic?",
@@ -89,7 +89,7 @@ function Page() {
       <PageHero
         eyebrow="Whitefield, Bangalore"
         title="IVF and Fertility Clinic in Whitefield, Bangalore"
-        intro={`Neo Fertility Clinic in Whitefield, on Sadaramangala Main Road, brings fertility and gynecology care led by Dr. Payal Mahapatra closer to patients in Whitefield, Brookefield, ITPL, Kundalahalli, Varthur and Hope Farm. Open ${WHITEFIELD.hours.replace("Monday to Sunday", "all seven days")}.`}
+        intro={`Neo Fertility Clinic in Whitefield, on Sadaramangala Main Road, brings fertility and gynecology care led by Dr. Payal Mahapatra closer to patients in Whitefield, Brookefield, ITPL, Kundalahalli, Varthur and Hope Farm. Open ${WHITEFIELD.hours}.`}
         trail={[{ name: "Home", to: ROUTES.home }, { name: "IVF Clinic in Whitefield" }]}
       >
         <div className="flex flex-wrap gap-3">
@@ -120,9 +120,9 @@ function Page() {
               open on the day your scan falls due.
             </p>
             <p>
-              The Whitefield clinic is {WHITEFIELD.addressLine}, and is open all seven days
-              including Sundays. Neo Fertility&rsquo;s main clinic is in Marathahalli, on the
-              Marathahalli Bridge service road, so patients across east Bengaluru can attend
+              The Whitefield clinic is {WHITEFIELD.addressLine}, and is open Monday and Wednesday to
+              Sunday, and closed Tuesdays. Neo Fertility&rsquo;s main clinic is in Marathahalli, on
+              the Marathahalli Bridge service road, so patients across east Bengaluru can attend
               whichever of the two is easier on a given day.
             </p>
           </Prose>
@@ -199,7 +199,7 @@ function Page() {
         ]}
       />
       <ClosingCta
-        heading="Now in Whitefield, open all seven days"
+        heading="Now in Whitefield, open six days a week"
         copy="Book a consultation at our Whitefield clinic and start your evaluation close to home."
         sourcePage={SOURCE_PAGE}
         whatsappMessage={DEFAULT_WHATSAPP_MESSAGE}

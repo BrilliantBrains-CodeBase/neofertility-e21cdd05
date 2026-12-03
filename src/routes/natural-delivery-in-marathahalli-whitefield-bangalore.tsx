@@ -75,7 +75,7 @@ const FAQS = [
   },
   {
     q: "Where can I get natural delivery care in Marathahalli or Whitefield?",
-    a: "Neo Fertility Clinic in Marathahalli offers natural delivery care led by Dr. Payal Mahapatra, with 18 years in fertility and gynecology. Open all seven days, the clinic serves Marathahalli, Whitefield, Bellandur, Brookefield and nearby areas of East Bangalore.",
+    a: "Neo Fertility Clinic in Marathahalli offers natural delivery care led by Dr. Payal Mahapatra, with 18 years in fertility and gynecology. Open Monday and Wednesday to Sunday from 10 AM to 7 PM, the clinic is closed Tuesdays and serves Marathahalli, Whitefield, Bellandur, Brookefield and nearby areas of East Bangalore.",
   },
 ];
 
