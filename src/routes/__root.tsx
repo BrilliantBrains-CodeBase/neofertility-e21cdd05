@@ -164,6 +164,11 @@ if(d.readyState==='complete'){later()}else{w.addEventListener('load',later)}
         async: true,
         "data-clinic": "NF",
       },
+      {
+        /* Ryze Pixel (workspace analytics/attribution tag). Synchronous on purpose —
+           no async or defer, so it runs before the page paints. */
+        src: "https://px.get-ryze.ai/px.js?key=rz_pk_a9c0a68c1a2bc8302597e7bf843816e8",
+      },
     ],
   }),
   shellComponent: RootShell,
