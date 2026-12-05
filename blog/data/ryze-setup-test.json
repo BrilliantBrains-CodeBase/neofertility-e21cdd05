@@ -1,0 +1,18 @@
+{
+  "slug": "ryze-setup-test",
+  "title": "Ryze publishing setup test",
+  "body_markdown": "## Publishing verification\n\nThis is a temporary article for verifying automatic publishing.",
+  "body_html": "<h2>Publishing verification</h2><p>This is a temporary article for verifying automatic publishing.</p>",
+  "blocks": [],
+  "meta_title": "Ryze publishing setup test | Neo Fertility",
+  "meta_description": "Ryze publishing verification description.",
+  "excerpt": "A temporary article for verifying automatic publishing.",
+  "primary_keyword": null,
+  "image": {
+    "url": "https://media.get-ryze.ai/workspace-article-images-public/e5bd2fb4-5122-44dd-990b-b90cc904587a/featured.jpg",
+    "alt": "Temporary test cover"
+  },
+  "published_at": "2026-12-05T00:00:00.000Z",
+  "updated_at": "2026-12-05T00:00:00.000Z",
+  "status": "published"
+}
