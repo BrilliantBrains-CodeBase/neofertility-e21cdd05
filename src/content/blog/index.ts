@@ -1,4 +1,5 @@
 import type { BlogPost } from "./types";
+import { RYZE_POSTS } from "./ryze.generated";
 import {
   meta as whenToSeekMeta,
   Body as WhenToSeekBody,
@@ -8,7 +9,10 @@ import {
   meta as maleInfertilityMeta,
   Body as MaleInfertilityBody,
 } from "./male-infertility-causes-diagnosis-and-treatment";
-import { meta as iuiMeta, Body as IuiBody } from "./iui-treatment-process-who-it-suits";
+import {
+  meta as iuiMeta,
+  Body as IuiBody,
+} from "./iui-treatment-process-who-it-suits";
 import {
   meta as semenAnalysisMeta,
   Body as SemenAnalysisBody,
@@ -48,6 +52,7 @@ import { meta as donorEggIvfMeta, Body as DonorEggIvfBody } from "./donor-egg-iv
  * — they stay in the frozen URL map as the record of which paths hold search rankings.
  */
 export const POSTS: BlogPost[] = [
+  ...RYZE_POSTS,
   { ...donorEggIvfMeta, Body: DonorEggIvfBody },
   { ...amhOvarianReserveMeta, Body: AmhOvarianReserveBody },
   { ...gynecologistOrFertilityMeta, Body: GynecologistOrFertilityBody },
