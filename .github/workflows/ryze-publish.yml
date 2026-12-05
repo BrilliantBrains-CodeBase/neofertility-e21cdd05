@@ -1,0 +1,46 @@
+name: ryze-publish
+
+on:
+  push:
+    branches: [main, ryze/publishing-setup]
+    paths: ['blog/data/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ryze-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ryze-convert.mjs
+      - name: Verify the test article in the real site build
+        if: github.ref == 'refs/heads/ryze/publishing-setup'
+        run: |
+          if [ ! -f blog/data/ryze-setup-test.json ]; then exit 0; fi
+          npm ci --no-audit --no-fund
+          npm run build
+          page=dist/client/pages/ryze-setup-test/index.html
+          grep -Fq 'Ryze publishing setup test' "$page"
+          grep -Fq 'This is a temporary article for verifying automatic publishing.' "$page"
+          grep -Fq 'Ryze publishing verification description.' "$page"
+          grep -Fq '/assets/ryze-published/ryze-setup-test-cover.' "$page"
+          grep -Fq '/ryze-setup-test/' dist/client/pages/blogs/index.html
+          grep -Fq '/ryze-setup-test/' dist/client/sitemap.xml
+      - name: Save generated content
+        run: |
+          git add -- src/content/blog/ryze.generated.ts src/content/blog/ryze-generated/
+          if [ -d public/assets/ryze-published ]; then git add -- public/assets/ryze-published/; fi
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generate Ryze blog content [skip ci]'
+          git push origin "HEAD:$GITHUB_REF"
