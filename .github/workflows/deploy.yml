@@ -71,6 +71,11 @@ jobs:
 
       - run: npm ci
 
+      # Build from the exact articles in this push; a bot-generated commit does not
+      # trigger a new deploy when pushed with GitHub's built-in token.
+      - name: Generate Ryze articles
+        run: node scripts/ryze-convert.mjs
+
       # Prerenders every route to HTML, then moves the route folders under
       # dist/client/pages/ (public/.htaccess maps /<route>/ back to them).
       - name: Build
@@ -126,8 +131,7 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
         run: |
           if [ -n "$DRY_RUN" ]; then echo "DRY RUN: listing changes only, nothing is uploaded or deleted"; fi
-          # --delay-updates swaps every new file in together at the end, and
-          # --delete-after removes old ones only after that, so a visitor never
+          # --delay-updates swaps every new file in together at the end, so a visitor never
           # gets a page pointing at a file that is already gone.
           # $ALLOWED is unquoted on purpose: it is a list of names.
           rsync -rlptzc --delete --delete-after --delay-updates --itemize-changes $DRY_RUN \
